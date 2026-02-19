@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix - Home</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="loader" id="loader"></div>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-logo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="Netflix">
+        </div>
+        <div class="nav-actions">
+            <div class="search-container">
+                <i class="fa fa-search" style="position: absolute; left: 10px; top: 10px; color: #b3b3b3;"></i>
+                <input type="text" id="search-input" placeholder="Titles, people, genres">
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <span id="user-display-name" style="font-weight: 500;">User</span>
+                <i class="fa fa-user-circle" style="font-size: 1.5rem;"></i>
+                <button class="btn btn-outline" onclick="auth.logout()"
+                    style="padding: 0.4rem 1rem; font-size: 0.9rem;">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero" id="hero">
+        <div class="hero-content">
+            <h1 class="hero-title" id="hero-title">Movie Title</h1>
+            <p class="hero-plot" id="hero-plot">Movie description goes here...</p>
+            <div class="hero-btns">
+                <button class="btn" style="background: white; color: black;"><i class="fa fa-play"></i> Play</button>
+                <button class="btn" style="background: rgba(100,100,100,0.7); color: white;"><i
+                        class="fa fa-info-circle"></i> More Info</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div id="search-results-section" style="display: none;" class="movie-section">
+            <h2 class="section-title">Search Results</h2>
+            <div class="movie-row" id="search-results-row"></div>
+        </div>
+
+        <section class="movie-section">
+            <h2 class="section-title">Trending Now</h2>
+            <div class="movie-row" id="trending-row"></div>
+        </section>
+
+        <section class="movie-section">
+            <h2 class="section-title">Action Movies</h2>
+            <div class="movie-row" id="action-row"></div>
+        </section>
+
+        <section class="movie-section">
+            <h2 class="section-title">Comedy Movies</h2>
+            <div class="movie-row" id="comedy-row"></div>
+        </section>
+
+        <section class="movie-section">
+            <h2 class="section-title">Drama</h2>
+            <div class="movie-row" id="drama-row"></div>
+        </section>
+    </main>
+
+    <!-- Modal -->
+    <div class="modal" id="movie-modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <div class="modal-body" id="modal-body">
+                <!-- Data populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

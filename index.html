@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix - Watch TV Shows Online, Watch Movies Online</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .landing-container {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://assets.nflxext.com/ffe/siteui/vlv3/f841d4c7-10e1-40af-9a10-07d38f871614/be351431-7786-45ef-b1f4-52646f903a48/IN-en-20220502-popsignuptwoweeks-perspective_alpha_website_large.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 1rem;
+        }
+        .landing-content h1 {
+            font-size: 4rem;
+            max-width: 800px;
+            margin-bottom: 1rem;
+        }
+        .landing-content h2 {
+            font-size: 1.6rem;
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+        .get-started {
+            display: flex;
+            gap: 10px;
+            max-width: 700px;
+            width: 100%;
+        }
+        .get-started input {
+            flex: 1;
+            padding: 1.5rem;
+            font-size: 1rem;
+            border: none;
+            border-radius: 2px;
+        }
+        .get-started button {
+            padding: 0 2rem;
+            font-size: 1.5rem;
+            border-radius: 2px;
+        }
+        @media (max-width: 768px) {
+            .landing-content h1 { font-size: 2.5rem; }
+            .get-started { flex-direction: column; }
+            .get-started input { padding: 1rem; }
+            .get-started button { padding: 1rem; font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-logo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="Netflix">
+        </div>
+        <div class="nav-actions">
+            <a href="login.html" class="btn btn-primary">Sign In</a>
+        </div>
+    </nav>
+
+    <div class="landing-container">
+        <div class="landing-content">
+            <h1>Unlimited movies, TV shows and more.</h1>
+            <h2>Watch anywhere. Cancel anytime.</h2>
+            <p style="margin-bottom: 1rem;">Ready to watch? Enter your email to create or restart your membership.</p>
+            <form class="get-started" id="landing-form">
+                <input type="email" placeholder="Email address" required id="landing-email">
+                <button type="submit" class="btn btn-primary">Get Started</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+        document.getElementById('landing-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('landing-email').value;
+            localStorage.setItem('tempEmail', email);
+            window.location.href = 'signup.html';
+        });
+    </script>
+</body>
+</html>
